@@ -1,0 +1,122 @@
+/* ほいくらす 公開ページ共通スタイル。アプリのアクセント色に合わせている。 */
+:root {
+  --accent: #00897b;
+  --text: #1a1a1e;
+  --muted: #5f5f6a;
+  --border: #e2e3e8;
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #0fe0bc;
+    --text: #f2f2f4;
+    --muted: #a0a0ac;
+    --border: #2c2c34;
+    --bg: #16161a;
+    --surface: #1e1e24;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 20px 80px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+    "Noto Sans JP", sans-serif;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; }
+
+header {
+  padding: 48px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+
+header .name {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 4px;
+}
+
+header .sub { color: var(--muted); font-size: 14px; margin: 0; }
+
+h1 { font-size: 24px; margin: 0 0 8px; }
+h2 {
+  font-size: 18px;
+  margin: 40px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+h3 { font-size: 16px; margin: 24px 0 8px; }
+
+p, li { color: var(--text); }
+ul { padding-left: 1.4em; }
+li { margin-bottom: 6px; }
+
+a { color: var(--accent); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 15px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--surface); font-weight: 600; }
+
+/* 表が広い場合に本文ごと横スクロールしないよう、表だけスクロールさせる */
+.table-scroll { overflow-x: auto; }
+
+.meta { color: var(--muted); font-size: 14px; }
+
+.notice {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  padding: 14px 16px;
+  border-radius: 6px;
+  margin: 20px 0;
+}
+
+.todo {
+  background: #fff4e5;
+  border: 1px solid #ffb74d;
+  color: #7a4a00;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .todo { background: #3a2a10; border-color: #8a6520; color: #ffcf80; }
+}
+
+nav.links { margin: 24px 0; }
+nav.links a {
+  display: inline-block;
+  margin-right: 16px;
+  padding: 8px 0;
+}
+
+footer {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
